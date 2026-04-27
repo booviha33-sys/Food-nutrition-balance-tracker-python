@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nutrition Score</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        .card {
+            width: 50%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .bar {
+            width: 100%;
+            background: #ddd;
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+
+        .fill {
+            height: 20px;
+            border-radius: 20px;
+            text-align: right;
+            color: white;
+            padding-right: 5px;
+            font-size: 12px;
+        }
+
+        .green { background: #4CAF50; }
+        .yellow { background: #FFC107; }
+        .red { background: #F44336; }
+
+        .status {
+            font-size: 20px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🏆 Nutrition Score</h1>
+
+    <p>Calories</p>
+    <div class="bar">
+        <div class="fill green" style="width: {{ scores.calories}}%">
+            {{ scores.calories|round(1) }}%
+        </div>
+    </div>
+
+    <p>Protein</p>
+    <div class="bar">
+        <div class="fill yellow" style="width: {{ scores.protein}}%">
+            {{ scores.protein|round(1) }}%
+        </div>
+    </div>
+
+    <p>Iron</p>
+    <div class="bar">
+        <div class="fill red" style="width: {{ scores.iron }}%">
+            {{ scores.iron|round(1) }}%
+        </div>
+    </div>
+
+    <h2>Overall Score: {{ avg|round(2) }}/100</h2>
+
+    <div class="status">
+        Status: <b>{{ status }}</b>
+    </div>
+
+    <a href="/" class="btn">⬅ Back</a>
+</div>
+
+</body>
+</html>
