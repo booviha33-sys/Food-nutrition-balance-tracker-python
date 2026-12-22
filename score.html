@@ -1,102 +1,114 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nutrition Score</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         body {
-            font-family: Arial;
-            background: #f4f6f8;
-            text-align: center;
+            background: linear-gradient(135deg, #e0f7fa, #e8f5e9);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
         }
 
-        .card {
-            width: 50%;
-            margin: 50px auto;
+        .score-card {
+            max-width: 750px;
+            margin: auto;
             background: white;
-            padding: 20px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .overall-score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .progress {
+            height: 13px;
             border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            background: #e9ecef;
         }
 
-        h1 {
-            color: #333;
+        .progress-bar {
+            border-radius: 10px;
         }
 
-        .bar {
-            width: 100%;
-            background: #ddd;
-            border-radius: 20px;
-            margin: 10px 0;
-        }
-
-        .fill {
-            height: 20px;
-            border-radius: 20px;
-            text-align: right;
-            color: white;
-            padding-right: 5px;
-            font-size: 12px;
-        }
-
-        .green { background: #4CAF50; }
-        .yellow { background: #FFC107; }
-        .red { background: #F44336; }
-
-        .status {
-            font-size: 20px;
-            margin-top: 15px;
-        }
-
-        .btn {
-            margin-top: 20px;
-            padding: 10px 20px;
-            background: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-
-        .btn:hover {
-            background: #0056b3;
+        .nutrient-row {
+            margin-bottom: 22px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="card">
-    <h1>🏆 Nutrition Score</h1>
+<div class="score-card">
 
-    <p>Calories</p>
-    <div class="bar">
-        <div class="fill green" style="width: {{ scores.calories}}%">
-            {{ scores.calories|round(1) }}%
+    <h2 class="text-center mb-4">Daily Nutrition Score</h2>
+
+    <div class="text-center mb-4">
+        <div class="overall-score">
+            {{ avg|round(1) }}%
         </div>
+
+        <h5>{{ status }}</h5>
+        <p class="text-muted">
+            Overall progress towards illustrative daily nutrition targets
+        </p>
     </div>
 
-    <p>Protein</p>
-    <div class="bar">
-        <div class="fill yellow" style="width: {{ scores.protein}}%">
-            {{ scores.protein|round(1) }}%
+    <hr>
+
+    <h5 class="mb-4">Nutrient-wise Progress</h5>
+
+    {% for nutrient, value in scores.items() %}
+
+    <div class="nutrient-row">
+
+        <div class="d-flex justify-content-between mb-2">
+            <strong>{{ nutrient.replace('_', ' ').title() }}</strong>
+            <span>{{ value|round(1) }}%</span>
         </div>
-    </div>
 
-    <p>Iron</p>
-    <div class="bar">
-        <div class="fill red" style="width: {{ scores.iron }}%">
-            {{ scores.iron|round(1) }}%
+        <div class="progress">
+            <div class="progress-bar
+                {% if value >= 80 %}
+                    bg-success
+                {% elif value >= 50 %}
+                    bg-warning
+                {% else %}
+                    bg-danger
+                {% endif %}"
+                role="progressbar"
+                style="width: {{ value }}%">
+            </div>
         </div>
+
     </div>
 
-    <h2>Overall Score: {{ avg|round(2) }}/100</h2>
+    {% endfor %}
 
-    <div class="status">
-        Status: <b>{{ status }}</b>
+    <hr>
+
+    <div class="alert alert-info">
+        <strong>Note:</strong> This score represents progress towards
+        general illustrative daily targets. Actual nutritional needs
+        vary between individuals. It is not a medical assessment.
     </div>
 
-    <a href="/" class="btn">⬅ Back</a>
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-success">
+            Back to Home
+        </a>
+    </div>
+
 </div>
 
 </body>
